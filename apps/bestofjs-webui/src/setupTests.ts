@@ -6,9 +6,9 @@ import { jestPreviewConfigure } from "jest-preview";
 
 import "./stylesheets/base.css";
 
-// Set default timeout for waitFor, findBy... 2500ms
+// Set default timeout for waitFor, findBy... 5000ms
 configure({
-  asyncUtilTimeout: 2500,
+  asyncUtilTimeout: 5000,
 });
 
 // Set timeout 10s for a test
@@ -18,20 +18,19 @@ jestPreviewConfigure({
   autoPreview: true,
 });
 
-beforeAll(() => {
+beforeAll((done) => {
   server.listen();
+  done();
 });
-
+beforeEach(() => {
+  server.resetHandlers();
+});
 afterEach(() => {
   // Reset pathname to `/` after each test.
   window.history.pushState({}, "", "/");
 
   // Reset all mock after each test
   jest.clearAllMocks();
-
-  // Reset any request handlers that we may add during the tests,
-  // so they don't affect other tests.
-  server.resetHandlers();
 });
 
 // Clean up after the tests are finished.

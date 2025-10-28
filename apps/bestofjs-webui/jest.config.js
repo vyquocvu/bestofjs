@@ -23,6 +23,8 @@ module.exports = {
   modulePaths: ["<rootDir>/src"],
   moduleNameMapper: {
     "^react-native$": "react-native-web",
+    "^react$": "<rootDir>/node_modules/react",
+    "^react-dom$": "<rootDir>/node_modules/react-dom",
   },
   moduleFileExtensions: [
     // Place tsx and ts to beginning as suggestion from Jest team

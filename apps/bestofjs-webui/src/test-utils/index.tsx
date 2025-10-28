@@ -1,4 +1,6 @@
 import { render } from "@testing-library/react";
+import { SWRConfig } from "swr";
+
 import { Root } from "../root";
 import { initializeColorMode } from "components/core/color-mode";
 
@@ -14,7 +16,15 @@ const customRender = (ui: any, options: any = {}) => {
 // Render the whole app
 const renderApp = async () => {
   initializeColorMode("system");
-  return render(<Root />);
+  return render(
+    <SWRConfig
+      value={{
+        provider: () => new Map(),
+      }}
+    >
+      <Root />
+    </SWRConfig>
+  );
 };
 
 export * from "@testing-library/react";

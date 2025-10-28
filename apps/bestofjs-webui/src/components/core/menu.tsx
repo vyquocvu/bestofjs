@@ -55,29 +55,32 @@ export const MenuGroup = ({ children }) => {
   );
 };
 
-export const MenuItem = ({ active, ...props }: any) => {
-  const activeBg = useColorModeValue("orange.100", "whiteAlpha.200");
-  return (
-    <Box
-      w="100%"
-      py="0.4rem"
-      px="0.8rem"
-      display="block"
-      textAlign="left"
-      _active={{
-        bg: activeBg,
-      }}
-      _focus={{
-        bg: activeBg,
-        outline: "none",
-      }}
-      sx={{
-        "&[disabled]": {
-          opacity: 0.5,
-        },
-      }}
-      bg={active ? activeBg : undefined}
-      {...props}
-    />
-  );
-};
+export const MenuItem = React.forwardRef(
+  ({ active, ...props }: any, ref) => {
+    const activeBg = useColorModeValue("orange.100", "whiteAlpha.200");
+    return (
+      <Box
+        ref={ref}
+        w="100%"
+        py="0.4rem"
+        px="0.8rem"
+        display="block"
+        textAlign="left"
+        _active={{
+          bg: activeBg,
+        }}
+        _focus={{
+          bg: activeBg,
+          outline: "none",
+        }}
+        sx={{
+          "&[disabled]": {
+            opacity: 0.5,
+          },
+        }}
+        bg={active ? activeBg : undefined}
+        {...props}
+      />
+    );
+  }
+);

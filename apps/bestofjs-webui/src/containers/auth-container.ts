@@ -19,6 +19,7 @@ const tokenStorageKey = "bestofjs_id_token";
 
 export function useAuth() {
   const { saveCurrentPath, restorePreviousPath } = usePersistPath();
+  const history = useHistory();
 
   const startAuth = useCallback(async () => {
     try {
@@ -59,7 +60,7 @@ export function useAuth() {
     // TODO: Should not refresh the app. User should be logged out successfully without refreshing the page
     // Do not call window.auth0.logout() that will redirect to GitHub sign out page
     resetToken();
-    window.location.href = "/";
+    history.push("/");
   };
 
   const { data, error } = useSWR("auth", startAuth);

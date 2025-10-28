@@ -22,4 +22,15 @@ describe("Authentication.test", () => {
     // If you update this file, uncomment to preview UI real time in Chrome
     // debug();
   });
+
+  it("should logout successfully", async () => {
+    localStorage.setItem("bestofjs_id_token", "some-token");
+    renderApp();
+    await screen.findByAltText("Hung Viet Nguyen");
+    userEvent.click(screen.getByTestId("user-dropdown-menu"));
+    userEvent.click(screen.getByText("Sign out"));
+    expect(
+      screen.getByText("The best of JavaScript, HTML and CSS")
+    ).toBeInTheDocument();
+  });
 });
